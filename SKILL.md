@@ -13,18 +13,11 @@ metadata:
 
 # 陶笛曲谱 → 逐音指法图解
 
-## When to Use
+## When to Use / 何时用
 
-- 用户给一段旋律（音名 / 简谱数字 / 游戏按键），要「做成图解」。
+- 用户给一段旋律（音名、简谱数字、或游戏按键），要「做成图解」。
 - 已有图解 HTML 要按首导出 PNG。
 - 不适用：找乐谱源文件、转 MIDI → `music-scores`。
-
-输入一段旋律（音名 / 简谱 / 游戏按键），输出一个 HTML：每个音一张完整陶笛的指法图，可再按首拆成 PNG。
-
-## 何时用
-
-- 用户给一段曲谱（音名、简谱数字、或某游戏按键），要「做成图解」。
-- 已有图解 HTML 要按首导出图片。
 
 ## 输入
 
@@ -80,6 +73,15 @@ clip 用元素实际尺寸，音多的曲子换行也不会被裁。
 - 放大看一张图：孔里应是 食/中/名/小/拇，深色＝按住。
 - 把 `VERIFY` 的 `tabs / outside / mismatch` 三个数报给用户。
 - 顺手抽查两个最容易错的音：**B**（只亮左手最上和最下两个孔 + 双拇）、**高音 D**（只亮左上小 + 右拇）。
+
+## 发布（改完必做）
+
+本地 skill 目录是唯一能加载的入口，改完要同步到 **独立公开仓 `Jerry-Tang95/ocarina-tabs`**
+（`README.md` + `assets/` + `references/` + `scripts/` + `templates/`）。
+
+- **不要放进 `consultant-dashboard-skills`**：那是用户的运营看板仓，用户明确要求过不要往里塞。
+- 推完用 Contents API 把 `scripts/build_sheet.py`、`assets/body_path.txt`、`templates/songs.demo.json`
+  拉到空目录（保持 `scripts/` 旁边有 `assets/` 的结构）跑一遍，产物字节数与本地一致才算发成功。
 
 ## 踩过的坑
 
