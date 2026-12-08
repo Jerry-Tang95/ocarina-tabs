@@ -14,6 +14,8 @@
 
 12 孔中音 C 调（AC）陶笛，音域 低音 A → 高音 F。
 
+装进 AI Agent 之后，一句「把这段谱子做成图解」就够了，不用自己记命令。
+
 ---
 
 ## 它解决什么问题
@@ -37,6 +39,52 @@
 单张放大看：孔里写 食 / 中 / 名 / 小 / 拇，图下两行是音名和简谱，简谱数字上方的小圆点表示高八度。
 
 ![单张细节](docs/images/zoom.png)
+
+---
+
+## 装进 Agent，直接跟它说就行
+
+这个仓库不只是一个脚本，还是一个 **skill**。`SKILL.md` 里写清了：什么时候该用它、输入怎么写、跑哪个命令、验收标准是什么。
+
+把它放进 Agent 的 skills 目录：
+
+```bash
+# Claude Code
+cp -r ocarina-tabs ~/.claude/skills/ocarina-tabs
+
+# DSH
+cp -r ocarina-tabs ~/.dsh/skills/ocarina-tabs
+
+# WorkBuddy
+cp -r ocarina-tabs ~/.workbuddy/skills/ocarina-tabs
+
+# Hermes（放到自己的 skills 目录下）
+cp -r ocarina-tabs "<hermes>/skills/creative/ocarina-tabs"
+```
+
+装好之后不用记命令，直接把曲谱和需求发过去：
+
+```
+把这几个音做成陶笛图解：D F A A B
+```
+
+```
+《小星星》整首，C 调，出一份能发公众号的图
+```
+
+```
+我只有简谱：1 1 5 5 6 6 5 4 4 3 3 2 2 1，帮我转成指法图
+```
+
+Agent 会自己走完这几步：
+
+1. 读 `SKILL.md`，确认指法一律来自 `references/fingering-12hole-ac.md`，不许凭记忆
+2. 把曲谱写成 `songs.json`（音名 / 简谱 / 游戏按键任选，写两种就互校）
+3. 跑 `scripts/build_sheet.py`
+4. 读脚本打印的 `VERIFY`，`outside` 不是 0、出现 `mismatch` 就回去改，改到全绿
+5. 把 HTML（或按首拆好的 PNG）交给你
+
+**验收标准写在 skill 里，不用你盯着。**
 
 ---
 
