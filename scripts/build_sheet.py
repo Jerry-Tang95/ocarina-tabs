@@ -34,7 +34,7 @@ FRONT = [
     ("R1", 408, 245, 31), ("R2", 477, 173, 31), ("R3", 543, 107, 31), ("R4", 618, 78, 31),
 ]
 SUBS = [("LS", 236, 262, 12), ("RS", 447, 128, 12)]
-THUMBS = [("LT", 238, 336, 31), ("RT", 362, 336, 31)]   # 吹嘴两侧，与指孔同径
+THUMBS = [("LT", 186, 470, 31), ("RT", 430, 470, 31)]   # 吹嘴两侧的笛身之外，与指孔同径
 FINGER_NAME = {"L1": "食", "L2": "中", "L3": "名", "L4": "小",
                "R1": "食", "R2": "中", "R3": "名", "R4": "小",
                "LT": "拇", "RT": "拇", "LS": "副", "RS": "副"}
@@ -160,7 +160,7 @@ def ocarina_svg(note):
                  f'stroke="#8A6A32" stroke-width="1.8"/>')
         p.append(f'<text x="{cx}" y="{cy + 5}" text-anchor="middle" font-size="13" '
                  f'fill="{"#FBF3E4" if on else "#8A6A32"}">副</text>')
-    p.append('<text x="303" y="400" text-anchor="middle" font-size="12" fill="#9C927F">背面</text>')
+    p.append('<text x="308" y="516" text-anchor="middle" font-size="12" fill="#9C927F">背面</text>')
     p.append("</svg>")
     return "".join(p)
 
@@ -295,6 +295,8 @@ def verify(doc):
             tabs += 1
             pressed = FINGER[n]
             for name, cx, cy, r in ALL_HOLES:
+                if name in ("LT", "RT"):
+                    continue  # 拇指孔画在笛身轮廓之外，只查重叠
                 probes = [(cx, cy)]
                 for a in range(0, 360, 45):
                     import math
