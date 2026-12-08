@@ -67,7 +67,7 @@
 
 ## 图解怎么看
 
-![图解标注](docs/images/anatomy.png?v=2)
+![图解标注](docs/images/anatomy.png?v=3)
 
 | 位置 | 含义 |
 |---|---|
