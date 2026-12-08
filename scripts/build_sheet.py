@@ -160,7 +160,6 @@ def ocarina_svg(note):
                  f'stroke="#8A6A32" stroke-width="1.8"/>')
         p.append(f'<text x="{cx}" y="{cy + 5}" text-anchor="middle" font-size="13" '
                  f'fill="{"#FBF3E4" if on else "#8A6A32"}">副</text>')
-    p.append('<text x="308" y="516" text-anchor="middle" font-size="12" fill="#9C927F">背面</text>')
     p.append("</svg>")
     return "".join(p)
 
