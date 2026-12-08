@@ -7,7 +7,7 @@
 ![Output](https://img.shields.io/badge/output-HTML%20%2B%20PNG-1B2A41)
 ![Stars](https://img.shields.io/github/stars/Jerry-Tang95/ocarina-tabs?style=social)
 
-![ocarina-tabs](docs/images/banner.png)
+![ocarina-tabs](docs/images/banner.png?v=2)
 
 把一段曲谱变成**每个音一张陶笛指法图**：孔是深色的就按住，白色的就松开，孔里直接写是哪根手指。
 输出单个 HTML（可打印、手机上能看），也能按首导出 PNG。
@@ -49,7 +49,7 @@
 
 这个工具把「查表」换成「看图」：每个音一张完整的陶笛，照着按就行。
 
-![流程](docs/images/flow.png)
+![流程](docs/images/flow.png?v=2)
 
 ---
 
@@ -57,24 +57,24 @@
 
 一首 8 个音的曲子（《火之波莱罗》），两张一行，手机上也看得清：
 
-![曲谱示例](docs/images/sheet.png)
+![曲谱示例](docs/images/sheet.png?v=2)
 
 单张放大看：孔里写 食 / 中 / 名 / 小 / 拇，图下两行是音名和简谱，简谱数字上方的小圆点表示高八度。
 
-![单张细节](docs/images/zoom.png)
+![单张细节](docs/images/zoom.png?v=2)
 
 ---
 
 ## 图解怎么看
 
-![图解标注](docs/images/anatomy.png)
+![图解标注](docs/images/anatomy.png?v=2)
 
 | 位置 | 含义 |
 |---|---|
 | 深色实心孔 | 按住 |
 | 白色空心孔 | 松开 |
 | 孔里的 食 / 中 / 名 / 小 | 哪根手指：食指 / 中指 / 无名指 / 小指 |
-| 孔里的 拇 | 背面拇指孔，画在吹嘴两侧 |
+| 孔里的 拇 | 背面拇指孔，画在吹嘴两侧、笛身轮廓之外 |
 | 小一圈的圆（标「副」） | 中指旁的副孔，这 12 首里一直开着 |
 | 图下第一行 | 音名，比如 D′ |
 | 图下第二行 | 简谱，数字上方的小圆点表示高八度 |
@@ -146,7 +146,7 @@ python scripts/build_sheet.py templates/songs.demo.json -o 图解.html
 VERIFY {"ok": true, "tabs": 63, "outside": 0, "mismatch": [], "overlap": []}
 ```
 
-![自检](docs/images/verify.png)
+![自检](docs/images/verify.png?v=2)
 
 三个数字要看：
 
@@ -335,7 +335,7 @@ docs/images/                       README 配图
 
 **笛身不是手画的。** 从正规指法图的陶笛照片里取 alpha 通道，做逐点边界跟踪，降采样成 307 个点的闭合多边形，缩放后当 SVG path 用。多边形面积与原图掩膜面积吻合 99.4%。
 
-**孔位用同一张图的原坐标**，八个指孔等径 31，两个副孔 12；拇指孔在吹嘴两侧，与指孔同径。
+**孔位用同一张图的原坐标**，八个指孔等径 31，两个副孔 12；两个拇指孔画在吹嘴两侧的笛身之外（左 186,470 / 右 430,470），与指孔同径，不参与「必须在笛身内」的校验，只查是否与别的孔重叠。
 
 **每个孔都要验一遍**：孔心 + 每 45° 边缘点做点在多边形内判断；任一孔越界就报 `outside > 0`。
 
