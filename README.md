@@ -88,7 +88,7 @@ Agent 会自己走完这几步：
 
 ---
 
-## 快速开始
+## 也可以自己跑（CLI）
 
 ```bash
 git clone https://github.com/Jerry-Tang95/ocarina-tabs.git
