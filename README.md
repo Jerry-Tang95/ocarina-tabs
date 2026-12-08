@@ -7,7 +7,7 @@
 ![Output](https://img.shields.io/badge/output-HTML%20%2B%20PNG-1B2A41)
 ![Stars](https://img.shields.io/github/stars/Jerry-Tang95/ocarina-tabs?style=social)
 
-![ocarina-tabs](docs/images/banner.png?v=2)
+![ocarina-tabs](docs/images/banner-b.png)
 
 把一段曲谱变成**每个音一张陶笛指法图**：孔是深色的就按住，白色的就松开，孔里直接写是哪根手指。
 输出单个 HTML（可打印、手机上能看），也能按首导出 PNG。
@@ -57,17 +57,17 @@
 
 一首 8 个音的曲子（《火之波莱罗》），两张一行，手机上也看得清：
 
-![曲谱示例](docs/images/sheet.png?v=2)
+![曲谱示例](docs/images/sheet-b.png)
 
 单张放大看：孔里写 食 / 中 / 名 / 小 / 拇，图下两行是音名和简谱，简谱数字上方的小圆点表示高八度。
 
-![单张细节](docs/images/zoom.png?v=2)
+![单张细节](docs/images/zoom-b.png)
 
 ---
 
 ## 图解怎么看
 
-![图解标注](docs/images/anatomy.png?v=3)
+![图解标注](docs/images/anatomy-b.png)
 
 | 位置 | 含义 |
 |---|---|
