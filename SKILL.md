@@ -34,6 +34,13 @@ metadata:
 - 或者给 `jianpu`（`"1 1 5 5 6 6 5"`，高八度 `1'`，低音 `6,`）或 `keys`（`"C左 C上 C右"`，塞尔达按键）。
 - 三种同时给会互校，任一处不一致直接报错——这是防手误用的。
 
+## 用户直接贴简谱时：先逐字抄成音名，再核对总数
+
+1. 1=C 时 `1..7` = `C D E F G A B`；数字**上方**有点是高一八度（`2̇` = `D′`、`3̇` = `E′`），下方有点是低八度。
+2. `#4` 是 `F♯`（1=C 里最常见的变化音），不是 `F`。它在指法表里是交叉指法：左手四孔 + 右手小指 + 双拇指共 7 个孔，交付时单独提醒一句「右手只按小指」。
+3. `-`、`—` 是**延长记号，不产生新卡片**；`|` 是小节线，也不产生音。抄完先数音符个数（例：九句 8+8+8+8+8+8+8+8+7 = 71），和用户预期对上再出图。
+4. 拍号与速度（如 3/4、72 BPM）写进标题说明；**时值不画**——一个音一张卡片，节奏靠用户对原谱数拍。交付时主动说明并给出选项：「要不要在图下加节拍标记」。
+
 ## 一条命令
 
 ```bash
@@ -55,6 +62,14 @@ python scripts/build_sheet.py songs.json -o 图解.html
 2. **吹嘴朝下**：轮廓本身已含朝下的锥形短管，不用另画。
 3. **两个拇指孔在吹嘴两侧的笛身轮廓之外，半径与八个指孔相同（31）**：用户要求过「孔的大小跟其他的孔一样大，现在太小了」，后来又要「放在吹嘴的两边，放在外面，不是里面」——所以它们画在笛身外、左右各一个夹着吹嘴管，不再参与「孔必须在笛身内」的校验，只查重叠。
 4. **指法只查表**：`references/fingering-12hole-ac.md`，来源 Ocarina Quest 十二孔指法表，21 个音逐条抄录并互校。不凭记忆、不按常识推。
+
+## 改版式：先出对比预览，确认后再动 SKILL
+
+几何、孔位、标注这类改动，**先出一张 2–3 个候选并排的对比图**（同一音、同一尺寸、带方案标签），发给用户选；确认后再改 `scripts/build_sheet.py`、`SKILL.md`、`references/`、README 配图，最后才重出全部成品。用户原话：「先出一个图示给我看，确认没问题了再更新 SKILL」。
+
+- 对比图用同一张卡片模板、同一音（选一个能把左右手都体现出来的音，如高音 D），否则看不出差别
+- 每个候选给坐标，方便用户直接说「选 B」
+- 预览阶段**不要**碰仓库、不要重出旧成品：改一次重出一次，会把用户手上正在用的图改乱
 
 ## 出图（按首拆 PNG）
 
@@ -95,9 +110,7 @@ chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-facto
 
 ## 长曲与多段旋律（几十个音）
 
-一段 40+ 音的长曲（完整旋律版儿歌、钢琴改编曲）**不要整首一张图**：两列排下来五千像素高，手机上每张卡片只剩几十像素，孔里的字全糊。
-
-做法：**按乐谱的段落切**，一段一张 PNG，同时交一份完整 HTML。
+一段 40+ 音的长曲（完整旋律版儿歌、钢琴改编曲）默认**按乐谱的段落切**，一段一张 PNG，同时交一份完整 HTML：
 
 ```bash
 python scripts/render_cards.py spec.json   # spec.json 里写 phrases: [{label, notes}, ...]
@@ -107,6 +120,22 @@ python scripts/render_cards.py spec.json   # spec.json 里写 phrases: [{label, 
 - 每段卡片页两列、画布 600 px，`scale=2` 截图后按背景色裁白边
 - 再出一份把各段串起来的 HTML（可缩放、可打印），文件名带上总音数，方便确认没漏
 - 交完报三个数：每段音数、总音数、以及指法表里有没有不认识的音（有就直接报错，不出图）
+
+### 用户要「连贯、不要分段」时
+
+照做：一张长图，01…N 连续编号，不加「第 N 段」标题；HTML 也做成一整块。技术上有两个硬限制：
+
+1. **Chrome 单张截图高度上限约 16,384 px**（`--force-device-scale-factor=2` 下约 8,000 CSS px，两列约 28 行）。71 个音两列是 36 行，必须拆成两半渲染。
+2. 拆半时**第二半页不要带标题**，两半用同一套 CSS 与 `padding`，截完各自用 PIL 按背景色裁边，再竖向拼接（中间留 16 px）；拼完检查接缝那一行有没有重复或漏掉编号。
+
+```python
+a = trim(shoot(page(1, 36), ...))       # 带标题
+b = trim(shoot(page(37, 71, header=False), ...))
+canvas = Image.new("RGB", (max(a.width, b.width), a.height + b.height + 16), BG)
+canvas.paste(a, (0, 0)); canvas.paste(b, (0, a.height + 16))
+```
+
+长图交付时同时给 HTML：20,000 px 高的 PNG 在手机上只能靠放大看，HTML 能滚动、能打印。
 
 ## 交付前
 
@@ -138,7 +167,8 @@ python scripts/render_cards.py spec.json   # spec.json 里写 phrases: [{label, 
 - 新建公开仓用 `gh repo create <name> --public --source=. --remote=origin --push`（工作目录先 `git init -b main` 并提交一次）；推完用 API 确认 `private: false`。
 - 推完用 Contents API 把 `scripts/build_sheet.py`、`assets/body_path.txt`、`templates/songs.demo.json`
   拉到空目录（保持 `scripts/` 旁边有 `assets/` 的结构）跑一遍，产物字节数与本地一致才算发成功。
-- README 改完要验两层：拉 `raw.githubusercontent.com/<owner>/<repo>/main/README.md` 看章节是否到位（Contents API 有缓存，会回旧尺寸）；再用 `Accept: application/vnd.github.html+json` 数一遍渲染出的 `<img>`（徽章 + 配图都要计数）。用户说「你没改」时先跑这两步，全对就让他 Ctrl+F5——那是页面缓存，不要重做一遍。
+- README 改完要验两层：拉 `raw.githubusercontent.com/<owner>/<repo>/main/README.md` 看章节是否到位（Contents API 有缓存，会回旧尺寸）；再用 `Accept: application/vnd.github.html+json` 数一遍渲染出的 `<img>`（徽章 + 配图都要计数）。
+- **图换了、页面还是旧图**：不是浏览器缓存，是 camo 按 URL 缓存，Ctrl+F5 无效。判据：`contents` API 的 `size` 已经变了，但 `raw` 拉下来的字节数没变。解法是**改名**（`banner.png` → `banner-b.png`）并同步改 README 引用、删旧文件；`?v=2` 对 camo 有效但 raw CDN 不一定认，改名最稳。改完用 API 对一遍 size 与本地一致再回复用户。
 
 ## 踩过的坑
 
@@ -151,5 +181,7 @@ python scripts/render_cards.py spec.json   # spec.json 里写 phrases: [{label, 
 - **简谱高八度画成下划线** ⇒ 那是减时线，会让人按错节奏；用数字上方的点。
 - **图下只标音名不标简谱** ⇒ 会被要求补上。图下固定两行：上行音名（D、D′），下行简谱（带点的是高八度），配图导出时也一样。
 - **对闭合轮廓跑 RDP 简化** ⇒ 首尾点重合让递归退化，点数一个不减，十几 KB 的 path 被复制 74 份。闭合轮廓改成按索引等距抽样（每 5 点取 1），再用面积比验收。
-- **几十个音的长曲整首一张图** ⇒ 手机上看不清。按谱分段出图（`scripts/render_cards.py`），再附一份完整 HTML。
+- **几十个音的长曲整首一张图** ⇒ 手机上看不清。默认按谱分段出图（`scripts/render_cards.py`），再附一份完整 HTML；用户明确说「连贯、不要分段」时照做，用「长曲与多段旋律」里拆半拼接的办法。
+- **笛身上写「背面」小字** ⇒ 压在吹嘴管上像一块污渍。拇指圈里已经有「拇」，说明放到图注/README，不要印在管上。
+- **拿旧版和新谱比「是不是同一首」** ⇒ 只看开头几个音会误判。要逐句比音程度数：本次旧版 49 音比新谱低四度、开头 8 个音完全对应，第 9 个音起分叉、且少了 5 句和 F♯——结论是「同一旋律的不同版本」，不是「一样」。用户给了完整谱就照他的谱重做，并在回复里列出「简谱 | 音名」逐句对照表。
 - **拿自己的图对别人的图直接判错** ⇒ 先分清 6 孔 / 不同调 / 编号体系 / 游戏内短版 vs 完整旋律版，同名曲两套都可能是对的。
